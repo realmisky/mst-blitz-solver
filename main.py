@@ -30,6 +30,8 @@ def solve(data):
     for i in order:
         u = U[i]
         v = V[i]
+        if u == v:
+            continue  # self-loop can never join two components
         ru = u
         while P[ru] != ru:
             P[ru] = P[P[ru]]
